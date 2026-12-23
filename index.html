@@ -779,21 +779,122 @@
       100% { opacity: 1; transform: scale(1.15); }
     }
 
-    /* Ribbon/Card that subtly pops out of the heart */
+    /* Finale section centered layout */
+    .finale-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 1.8rem;
+      position: relative;
+    }
+
+    .heart-pop-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      position: relative;
+      user-select: none;
+      margin: 0 auto;
+    }
+
+    /* Ribbon/Card that subtly pops out of the heart ONLY on click */
     .popout-ribbon {
       position: relative;
       background: linear-gradient(135deg, #fff5f8 0%, #fde6ec 50%, #fdf1d2 100%);
       border: 1.5px solid rgba(226, 125, 155, 0.55);
       border-radius: 18px;
       padding: 0.75rem 1.8rem;
-      margin-bottom: -14px;
+      margin-bottom: 0;
+      max-height: 0;
+      overflow: hidden;
       box-shadow:
         0 10px 26px rgba(226, 125, 155, 0.25),
         0 0 18px rgba(249, 217, 118, 0.35);
       transform: translateY(28px) scale(0.45);
       opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+      pointer-events: none;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease, max-height 0.6s ease, margin-bottom 0.6s ease;
       z-index: 2;
+    }
+
+    .heart-pop-container.popped .popout-ribbon {
+      max-height: 120px;
+      margin-bottom: -10px;
+      transform: translateY(-6px) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popout-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 7.5vw, 3rem);
+      color: #b03f64;
+      text-shadow: 0 2px 6px rgba(249, 217, 118, 0.4);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    /* Glowing SVG Heart Sticker */
+    .heart-sticker {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      animation: heartBeat 2.2s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .heart-sticker:hover {
+      transform: scale(1.1);
+    }
+
+    .heart-pop-container.popped .heart-sticker {
+      animation: none;
+      transform: scale(1.06);
+    }
+
+    .heart-sticker svg {
+      width: 84px;
+      height: 84px;
+      filter: drop-shadow(0 8px 16px rgba(224, 109, 142, 0.45)) drop-shadow(0 0 14px rgba(249, 217, 118, 0.35));
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.09); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.06); }
+      70% { transform: scale(1); }
+    }
+
+    .heart-hint {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      color: #9e4562;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(226, 125, 155, 0.35);
+      border-radius: 999px;
+      padding: 0.22rem 0.78rem;
+      margin-top: 0.45rem;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .heart-pop-container.popped .heart-hint {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
     }
 
     .heart-pop-container.popped .popout-ribbon {
@@ -1119,7 +1220,7 @@
         </div>
 
         <p class="letter-paragraph reveal">
-          Writing my strategy notes when I was drowning in a time crunch, bringing me breakfast outside Nalanda, waking me up for every deadline, checking in to make sure I joined the PC groups, showing up with Red Bull and Hide &amp; Seek, keeping me stocked on all the gossip, dressing up as a Barbie for me, always updating me on your whereabouts, handling my anger with patience, listening to my suggestions... or just quietly being there by my side.
+          Writing my strategy notes when I was drowning in a time crunch, bringing me breakfast outside Nalanda, waking me up for every deadline, keeping me stocked on all the gossip, checking in to make sure I joined the PC groups, showing up with Red Bull and Hide &amp; Seek, dressing up as a Barbie for me, always updating me on your whereabouts, handling my anger with patience, listening to my suggestions... or just quietly being there by my side.
         </p>
 
         <!-- Sticker Set 2: Strategy Notebook, Breakfast & Alarm Clock -->
@@ -1237,9 +1338,9 @@
 
         <!-- Scroll Finale: Heart Sticker Pop-Out -->
         <div class="finale-section reveal">
-          <div class="heart-pop-container" id="heart-pop" role="button" tabindex="0" aria-label="Tap heart to reveal Thank You">
+          <div class="heart-pop-container" id="heart-pop" role="button" tabindex="0" aria-label="Click the heart to reveal Thank You">
             <div class="popout-ribbon">
-              <div class="popout-text">a very big thank you ❤️</div>
+              <div class="popout-text">...a very big thank you! ❤️</div>
             </div>
             <div class="heart-sticker" id="heart-trigger">
               <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -1256,7 +1357,7 @@
                 <path d="M26 28 C 28 21, 35 18, 40 20" stroke="#fff7e6" stroke-width="3" stroke-linecap="round" opacity="0.65" fill="none"/>
               </svg>
             </div>
-            <span class="heart-hint" id="heart-hint">Tap the heart ✨</span>
+            <span class="heart-hint" id="heart-hint">click me ♡</span>
           </div>
 
           <p class="closing-note">— Always grateful for you ✨</p>
@@ -1583,7 +1684,6 @@
         heartPopped = false;
         letterStage.classList.remove('animate-in');
         heartPop.classList.remove('popped');
-        heartHint.style.opacity = '0.8';
 
         document.querySelectorAll('.reveal').forEach((el) => el.classList.remove('in-view'));
 
@@ -1612,7 +1712,6 @@
         if (!heartPopped) {
           heartPopped = true;
           heartPop.classList.add('popped');
-          heartHint.style.opacity = '0';
           spawnBurst(heartPop, ['💖', '✨', '🌸', '🤍', '🫶'], 16);
         } else {
           // Gentle extra sparkle burst on repeat taps
@@ -1637,10 +1736,6 @@
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add('in-view');
-                // Auto pop-out the heart smoothly when she scrolls to the finale
-                if (entry.target.classList.contains('finale-section') && !heartPopped) {
-                  setTimeout(triggerHeartPop, 450);
-                }
               }
             });
           },
